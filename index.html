@@ -126,6 +126,7 @@
        SECTION HERO
   =========================================== -->
   <section id="accueil" class="relative overflow-hidden bg-gradient-to-b from-white via-amber-50/50 to-[#fffdf8] border-b border-amber-100">
+    <!-- Touches colorées subtiles en arrière-plan -->
     <div class="absolute -top-24 -right-24 w-72 h-72 bg-lime-200/30 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-orange-200/30 rounded-full blur-3xl pointer-events-none"></div>
 
@@ -271,6 +272,7 @@
       </div>
 
       <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Carte 1 : 3 ans d'expertise -->
         <div class="p-7 sm:p-8 rounded-3xl bg-lime-50/70 border border-lime-200 flex flex-col">
           <div class="w-12 h-12 rounded-2xl bg-lime-600 text-white flex items-center justify-center mb-5 font-bold text-xl shadow-sm">
             🌿
@@ -291,6 +293,7 @@
           </div>
         </div>
 
+        <!-- Carte 2 : Expérience sensorielle -->
         <div class="p-7 sm:p-8 rounded-3xl bg-orange-50/70 border border-orange-200 flex flex-col">
           <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center mb-5 font-bold text-xl shadow-sm">
             ✨
@@ -318,6 +321,7 @@
         </div>
       </div>
 
+      <!-- Phrase signature -->
       <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-orange-500 via-pink-600 to-lime-600 text-white text-center shadow-md">
         <p class="text-base sm:text-lg font-extrabold tracking-tight">
           Le goût du vrai, l'exigence de la qualité tarnaise.
@@ -427,7 +431,7 @@
           <span id="cart-shipping" class="font-semibold text-lime-700">Offerte</span>
         </div>
         <div class="flex justify-between text-stone-600">
-          <span>Dont TVA (20 %)</span>
+          <span>TVA (20 %)</span>
           <span id="cart-vat" class="font-semibold text-stone-900">0,00 €</span>
         </div>
         <div class="flex justify-between text-base font-extrabold text-stone-900 pt-2 border-t border-amber-200">
@@ -477,6 +481,7 @@
           <strong class="font-bold">Mode démonstration :</strong> aucune donnée bancaire n'est collectée. Cette modale est prête à être reliée à <strong>Stripe Checkout</strong> pour accepter de vrais paiements par CB.
         </div>
 
+        <!-- Récapitulatif rapide de la commande -->
         <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
           <p class="text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Récapitulatif</p>
           <div id="modal-order-summary" class="space-y-1 text-xs text-stone-600 max-h-28 overflow-y-auto">
@@ -492,7 +497,7 @@
               <span id="modal-shipping" class="font-semibold text-lime-700">Offerte</span>
             </div>
             <div class="flex justify-between text-stone-600">
-              <span>Dont TVA (20 %)</span>
+              <span>TVA (20 %)</span>
               <span id="modal-vat" class="font-semibold text-stone-900">0,00 €</span>
             </div>
           </div>
@@ -601,6 +606,7 @@
        LOGIQUE JAVASCRIPT (GRAMMAGES, PANIER, MODALE)
   =========================================== -->
   <script>
+    // Tarifs dégressifs exacts au gramme (identiques pour les 3 variétés)
     const WEIGHT_OPTIONS = [
       { label: "5g", grams: 5, pricePerGram: 4.0 },
       { label: "10g", grams: 10, pricePerGram: 3.0 },
@@ -609,6 +615,7 @@
       { label: "1kg", grams: 1000, pricePerGram: 0.8 }
     ];
 
+    // Calcul automatique des prix totaux à partir du prix au gramme
     const SHARED_PRICES = Object.fromEntries(
       WEIGHT_OPTIONS.map((opt) => [opt.label, opt.grams * opt.pricePerGram])
     );
@@ -617,6 +624,7 @@
       WEIGHT_OPTIONS.map((opt) => [opt.label, opt.pricePerGram])
     );
 
+    // Catalogue de 3 produits uniquement
     const products = [
       {
         id: 1,
@@ -647,8 +655,14 @@
       }
     ];
 
-    const selectedWeights = { 1: "5g", 2: "5g", 3: "5g" };
+    // Mémorise le grammage sélectionné sur chaque carte produit (par défaut : 5g)
+    const selectedWeights = {
+      1: "5g",
+      2: "5g",
+      3: "5g"
+    };
 
+    // Chargement du panier depuis localStorage
     let cart = [];
     try {
       const saved = localStorage.getItem('ptt_cart_v2');
@@ -663,9 +677,12 @@
     const saveCart = () => {
       try {
         localStorage.setItem('ptt_cart_v2', JSON.stringify(cart));
-      } catch (e) {}
+      } catch (e) {
+        // Ignorer si indisponible
+      }
     };
 
+    // Références DOM
     const productGrid = document.getElementById('product-grid');
     const cartBadge = document.getElementById('cart-badge');
     const drawerItemCount = document.getElementById('drawer-item-count');
@@ -707,11 +724,13 @@
       }, 2400);
     }
 
+    // Changer le grammage sélectionné d'un produit et mettre à jour son prix
     window.selectWeight = function(productId, weightLabel) {
       selectedWeights[productId] = weightLabel;
       renderProducts();
     };
 
+    // Générer la grille de 3 produits avec sélecteur de grammage
     function renderProducts() {
       productGrid.innerHTML = products.map((product) => {
         const activeWeight = selectedWeights[product.id] || "5g";
@@ -760,6 +779,7 @@
                 ${product.description}
               </p>
 
+              <!-- Sélecteur de grammage -->
               <div class="mt-5">
                 <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">
                   Quantité : <span class="text-stone-900">${activeWeight}</span>
@@ -785,6 +805,7 @@
       }).join('');
     }
 
+    // Actions du panier (chaque couple produit + grammage est une ligne distincte)
     window.addToCart = function(productId) {
       const product = products.find((p) => p.id === productId);
       if (!product) return;
@@ -838,9 +859,11 @@
       const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
       const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
       const shipping = subtotal === 0 ? 0 : (isFreeShipping ? 0 : 4.90);
-      const total = subtotal + shipping;
-      const vatAmount = total - (total / (1 + VAT_RATE));
+      const baseAmount = subtotal + shipping;
+      const vatAmount = baseAmount * VAT_RATE;
+      const total = baseAmount + vatAmount;
 
+      // Barre de progression vers la livraison offerte (50 €)
       const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
       const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
       freeShippingBarEl.style.width = `${progress}%`;
@@ -868,6 +891,7 @@
       modalTotalEl.textContent = formatPrice(total);
       checkoutBtn.disabled = cart.length === 0;
 
+      // Mettre à jour le récapitulatif dans la modale
       modalOrderSummary.innerHTML = cart.map((item) => `
         <div class="flex justify-between">
           <span>${item.qty}× ${item.name} - ${item.weight}</span>
@@ -936,6 +960,7 @@
       `).join('');
     }
 
+    // Ouverture / fermeture tiroir & modale
     function openCart() {
       cartBackdrop.classList.remove('hidden');
       requestAnimationFrame(() => {
@@ -998,6 +1023,7 @@
       }
     });
 
+    // Initialisation
     renderProducts();
     updateCartUI();
   </script>
