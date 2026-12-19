@@ -1,320 +1,1011 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="fr" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Produits Terroir Tarnais — CBD</title>
+  <title>Produits Terroir Tarnais (PTT) — Boutique Officielle</title>
+  <!-- Favicon du site -->
   <link rel="icon" type="image/jpeg" href="Screenshot_20261218_092915_edit_1106116175895548.jpg" />
+  <!-- Tailwind CSS via CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Police Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #fffdf8;
+    }
+    .brand-logo {
+      height: 44px;
+      width: auto;
+      max-width: 140px;
+      object-fit: contain;
+    }
+    .hero-logo {
+      max-width: 100%;
+      width: 100%;
+      height: auto;
+      max-height: 280px;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .drawer-transition {
+      transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .fade-transition {
+      transition: opacity 0.25s ease;
+    }
+    /* Dégradé signature inspiré du logo PTT */
+    .ptt-gradient-bar {
+      background: linear-gradient(90deg, #f97316 0%, #db2777 35%, #65a30d 70%, #eab308 100%);
+    }
+    .ptt-text-gradient {
+      background: linear-gradient(90deg, #ea580c 0%, #be185d 55%, #4d7c0f 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
 </head>
-<body class="bg-amber-50/40 text-stone-900 min-h-screen flex flex-col">
-  <!-- Barre supérieure -->
-  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-stone-200">
-    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-4">
-      <div class="flex items-center gap-3 min-w-0">
+<body class="text-stone-900 antialiased selection:bg-orange-100 selection:text-orange-900">
+
+  <!-- ==========================================
+       BANDEAU SUPÉRIEUR (RASSURANCE HTTPS)
+  =========================================== -->
+  <div class="ptt-gradient-bar h-1.5 w-full"></div>
+  <div class="bg-stone-900 text-amber-50 text-xs py-2 px-4 text-center">
+    <span class="inline-flex items-center gap-1.5 font-medium">
+      🚚 Livraison offerte dès 50 € d'achat • Expédition soignée depuis le Tarn
+    </span>
+  </div>
+
+  <!-- ==========================================
+       EN-TÊTE (HEADER)
+  =========================================== -->
+  <header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-amber-100 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+      <!-- Logo Produits Terroir Tarnais avec badge de secours -->
+      <a href="#accueil" class="flex items-center gap-2 sm:gap-3 group min-w-0 flex-shrink">
         <img
           src="Screenshot_20261218_092915_edit_1106116175895548.jpg"
           alt="Logo Produits Terroir Tarnais"
-          class="w-12 h-12 rounded-xl object-cover border border-stone-200 shrink-0"
-          onerror="this.style.display='none'; document.getElementById('logo-fallback').classList.remove('hidden');"
+          class="brand-logo bg-white p-0.5 rounded-lg border border-amber-100 shadow-sm flex-shrink-0"
+          onerror="this.style.display='none'; document.getElementById('logo-fallback').style.display='flex';"
         />
-        <div id="logo-fallback" class="hidden w-12 h-12 rounded-xl bg-emerald-800 text-white font-bold flex items-center justify-center shrink-0">
-          PTT
+        <div
+          id="logo-fallback"
+          style="display:none;"
+          class="items-center gap-1.5 px-2.5 py-1.5 rounded-xl bg-gradient-to-r from-orange-500 via-pink-600 to-lime-600 text-white font-extrabold text-xs sm:text-sm shadow-sm truncate max-w-[190px] sm:max-w-none"
+        >
+          <span class="truncate">PTT · Terroir Tarnais</span>
         </div>
-        <div class="min-w-0">
-          <h1 class="text-lg font-bold leading-tight truncate">Produits Terroir Tarnais</h1>
-          <p class="text-xs text-stone-600 truncate">CBD cultivé au cœur du Tarn</p>
-        </div>
-      </div>
+        <span class="hidden sm:block text-sm md:text-base font-extrabold tracking-tight text-stone-900 truncate">
+          Produits Terroir <span class="text-orange-600">Tarnais</span>
+        </span>
+      </a>
 
+      <!-- Navigation Desktop -->
+      <nav class="hidden md:flex items-center gap-7 text-sm font-semibold text-stone-700">
+        <a href="#accueil" class="hover:text-orange-600 transition-colors">Accueil</a>
+        <a href="#boutique" class="hover:text-pink-600 transition-colors">Boutique</a>
+        <a href="#notre-terroir" class="hover:text-lime-700 transition-colors">Notre Terroir</a>
+        <a href="#contact" class="hover:text-amber-600 transition-colors">Contact</a>
+      </nav>
+
+      <!-- Bouton Panier -->
       <button
         id="open-cart-btn"
         type="button"
-        class="inline-flex items-center gap-2 bg-emerald-800 hover:bg-emerald-900 text-white font-semibold px-4 py-2.5 rounded-xl transition shrink-0"
+        class="relative inline-flex items-center gap-1.5 sm:gap-2 px-3 sm:px-4 py-2 sm:py-2.5 rounded-full bg-gradient-to-r from-orange-500 to-pink-600 text-white text-sm font-semibold hover:from-orange-600 hover:to-pink-700 focus:outline-none focus:ring-2 focus:ring-orange-400 focus:ring-offset-2 transition-all shadow-md flex-shrink-0"
+        aria-label="Ouvrir le panier"
       >
-        <span>Panier</span>
-        <span id="cart-count" class="bg-white/20 text-white text-xs font-bold px-2 py-0.5 rounded-full">0</span>
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+        </svg>
+        <span class="hidden sm:inline">Panier</span>
+        <span
+          id="cart-badge"
+          class="inline-flex items-center justify-center min-w-[22px] h-5 px-1.5 text-xs font-extrabold bg-lime-400 text-stone-900 rounded-full shadow-sm"
+        >
+          0
+        </span>
       </button>
     </div>
+
+    <!-- Navigation Mobile -->
+    <nav class="md:hidden border-t border-amber-100 bg-amber-50/60 px-3 py-2 flex justify-around text-xs font-semibold text-stone-700">
+      <a href="#accueil" class="py-1 hover:text-orange-600">Accueil</a>
+      <a href="#boutique" class="py-1 hover:text-pink-600">Boutique</a>
+      <a href="#notre-terroir" class="py-1 hover:text-lime-700">Notre Terroir</a>
+      <a href="#contact" class="py-1 hover:text-amber-600">Contact</a>
+    </nav>
   </header>
 
-  <!-- Bandeau livraison -->
-  <section class="bg-emerald-900 text-emerald-50 text-sm">
-    <div class="max-w-6xl mx-auto px-4 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <span>Livraison standard : <strong>4,90 €</strong></span>
-      <span><strong>Offerte dès 50,00 €</strong> d'achat</span>
+  <!-- ==========================================
+       SECTION HERO
+  =========================================== -->
+  <section id="accueil" class="relative overflow-hidden bg-gradient-to-b from-white via-amber-50/50 to-[#fffdf8] border-b border-amber-100">
+    <!-- Touches colorées subtiles en arrière-plan -->
+    <div class="absolute -top-24 -right-24 w-72 h-72 bg-lime-200/30 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-24 -left-24 w-72 h-72 bg-orange-200/30 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-20">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-lime-100 border border-lime-300 text-lime-900 text-xs font-bold">
+            <span class="w-2 h-2 rounded-full bg-lime-600"></span>
+            Savoir-faire agricole &amp; artisanal du Tarn (81)
+          </div>
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight text-stone-900 leading-tight">
+            L’excellence du <span class="ptt-text-gradient">CBD authentique</span>, cultivé au cœur du Tarn.
+          </h1>
+          <p class="text-base sm:text-lg text-stone-600 max-w-2xl leading-relaxed">
+            Chez Produit Terroirs Tarnais, nous croyons fermement aux bienfaits du savoir-faire local et de la passion horticole.
+          </p>
+          <div class="flex flex-wrap items-center gap-4 pt-2">
+            <a
+              href="#boutique"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-gradient-to-r from-orange-500 to-pink-600 text-white text-sm font-bold hover:from-orange-600 hover:to-pink-700 transition-all shadow-md"
+            >
+              Découvrir la boutique
+            </a>
+            <a
+              href="#notre-terroir"
+              class="inline-flex items-center justify-center px-6 py-3.5 rounded-xl bg-white border-2 border-lime-600 text-lime-800 text-sm font-bold hover:bg-lime-50 transition-colors"
+            >
+              Notre histoire
+            </a>
+          </div>
+        </div>
+
+        <!-- Mise en valeur du Logo PTT -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="w-full max-w-md bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-amber-100 flex flex-col items-center text-center">
+            <img
+              src="Screenshot_20261218_092915_edit_1106116175895548.jpg"
+              alt="Logo Produits Terroir Tarnais"
+              class="hero-logo bg-white mb-4"
+              onerror="this.style.display='none'; document.getElementById('hero-logo-fallback').style.display='flex';"
+            />
+            <div
+              id="hero-logo-fallback"
+              style="display:none;"
+              class="w-full py-6 px-4 rounded-xl bg-amber-50 border border-dashed border-amber-300 text-stone-700 flex-col items-center justify-center mb-4"
+            >
+              <span class="text-sm font-bold text-stone-900">Logo introuvable</span>
+              <span class="text-xs text-stone-600 mt-1 leading-relaxed">
+                Placez le fichier <code class="font-mono font-semibold text-orange-700 bg-orange-50 px-1 py-0.5 rounded">Screenshot_20261218_092915_edit_1106116175895548.jpg</code> dans le même dossier que <code class="font-mono font-semibold text-orange-700 bg-orange-50 px-1 py-0.5 rounded">index.html</code>.
+              </span>
+            </div>
+            <div class="w-full pt-4 border-t border-amber-100 flex items-center justify-between text-xs font-semibold text-stone-600">
+              <span class="inline-flex items-center gap-1.5 text-lime-700">
+                <span class="w-2 h-2 rounded-full bg-lime-500"></span> 100 % Local
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-orange-600">
+                <span class="w-2 h-2 rounded-full bg-orange-500"></span> Producteurs du Tarn
+              </span>
+              <span class="inline-flex items-center gap-1.5 text-pink-600">
+                <span class="w-2 h-2 rounded-full bg-pink-500"></span> CB Sécurisé
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- Catalogue -->
-  <main class="max-w-6xl mx-auto w-full px-4 py-8 flex-1">
-    <div class="mb-6">
-      <h2 class="text-2xl font-bold text-stone-900">Nos fleurs CBD</h2>
-      <p class="text-sm text-stone-600 mt-1">Sélectionnez un grammage puis ajoutez au panier.</p>
+  <!-- ==========================================
+       CATALOGUE & SÉLECTEUR DE GRAMMAGE
+  =========================================== -->
+  <main id="boutique" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+      <div>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900">Notre Boutique du Terroir</h2>
+        <p class="text-stone-600 mt-1">Choisissez votre grammage (5g à 1kg) pour découvrir nos tarifs dégressifs.</p>
+      </div>
+      <div class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-amber-50 border border-amber-200 text-xs font-bold text-amber-900">
+        <span class="w-2 h-2 rounded-full bg-orange-500"></span>
+        3 variétés sélectionnées · Tarifs dégressifs
+      </div>
     </div>
 
-    <div id="catalog" class="grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    <!-- Tableau récapitulatif de la grille tarifaire dégressive -->
+    <div class="mb-10 bg-white rounded-2xl border border-amber-200 shadow-sm overflow-hidden">
+      <div class="px-5 py-3 bg-gradient-to-r from-orange-500 via-pink-600 to-lime-600 text-white flex items-center justify-between">
+        <h3 class="text-sm font-extrabold uppercase tracking-wider">Grille tarifaire dégressive (valable sur nos 3 variétés)</h3>
+        <span class="text-xs font-semibold bg-white/20 px-2.5 py-0.5 rounded-full">Tarif au gramme</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-amber-50/70 text-stone-700 text-xs uppercase font-bold border-b border-amber-100">
+            <tr>
+              <th class="px-5 py-3">Format</th>
+              <th class="px-5 py-3 text-center">5g</th>
+              <th class="px-5 py-3 text-center">10g</th>
+              <th class="px-5 py-3 text-center">100g</th>
+              <th class="px-5 py-3 text-center">500g</th>
+              <th class="px-5 py-3 text-center">1kg (1000g)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-amber-100">
+            <tr>
+              <td class="px-5 py-3 font-bold text-stone-900">Prix / gramme</td>
+              <td class="px-5 py-3 text-center font-semibold text-orange-600">4,0 €/g</td>
+              <td class="px-5 py-3 text-center font-semibold text-orange-600">3,0 €/g</td>
+              <td class="px-5 py-3 text-center font-semibold text-pink-600">1,2 €/g</td>
+              <td class="px-5 py-3 text-center font-semibold text-lime-700">1,0 €/g</td>
+              <td class="px-5 py-3 text-center font-extrabold text-lime-700">0,8 €/g</td>
+            </tr>
+            <tr class="bg-amber-50/30">
+              <td class="px-5 py-3 font-bold text-stone-900">Prix total</td>
+              <td class="px-5 py-3 text-center font-extrabold text-stone-900">20,00 €</td>
+              <td class="px-5 py-3 text-center font-extrabold text-stone-900">30,00 €</td>
+              <td class="px-5 py-3 text-center font-extrabold text-stone-900">120,00 €</td>
+              <td class="px-5 py-3 text-center font-extrabold text-stone-900">500,00 €</td>
+              <td class="px-5 py-3 text-center font-extrabold text-stone-900">800,00 €</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Grille de 3 produits -->
+    <div id="product-grid" class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Injecté dynamiquement par JS -->
+    </div>
   </main>
 
-  <!-- Tiroir panier -->
-  <div id="cart-backdrop" class="fixed inset-0 bg-black/50 z-40 hidden"></div>
+  <!-- ==========================================
+       SECTION NOTRE TERROIR
+  =========================================== -->
+  <section id="notre-terroir" class="bg-white border-y border-amber-100 py-16 sm:py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="max-w-3xl mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-lime-700">Notre Histoire &amp; Nos Valeurs</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-stone-900 mt-2">
+          Notre engagement ?
+        </h2>
+        <p class="text-base sm:text-lg text-stone-600 mt-3 leading-relaxed">
+          Vous offrir des fleurs de CBD d’une qualité exceptionnelle, cultivées, récoltées et conditionnées avec soin directement dans le Tarn.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <!-- Carte 1 : 3 ans d'expertise -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-lime-50/70 border border-lime-200 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-lime-600 text-white flex items-center justify-center mb-5 font-bold text-xl shadow-sm">
+            🌿
+          </div>
+          <h3 class="text-xl font-extrabold text-stone-900">
+            3 ans d'expertise &amp; de sélection rigoureuse
+          </h3>
+          <div class="mt-4 space-y-3 text-sm sm:text-base text-stone-700 leading-relaxed flex-1">
+            <p class="font-semibold text-stone-900">
+              Pour vous garantir ce qui se fait de mieux, nous avons pris le temps :
+            </p>
+            <p>
+              3 années de recherche et d'essais passionnés avec les meilleures variétés de graines.
+            </p>
+            <p>
+              À travers ce travail exigeant, nous avons rigoureusement sélectionné la crème de la crème pour nos consommateurs.
+            </p>
+          </div>
+        </div>
+
+        <!-- Carte 2 : Expérience sensorielle -->
+        <div class="p-7 sm:p-8 rounded-3xl bg-orange-50/70 border border-orange-200 flex flex-col">
+          <div class="w-12 h-12 rounded-2xl bg-orange-500 text-white flex items-center justify-center mb-5 font-bold text-xl shadow-sm">
+            ✨
+          </div>
+          <h3 class="text-xl font-extrabold text-stone-900">
+            Une expérience sensorielle unique
+          </h3>
+          <div class="mt-4 space-y-4 text-sm sm:text-base text-stone-700 leading-relaxed flex-1">
+            <p>
+              Chaque fleur issue de nos récoltes est le résultat d'un équilibre parfait.
+            </p>
+            <div class="p-4 rounded-2xl bg-white/80 border border-orange-100">
+              <h4 class="font-extrabold text-stone-900 text-sm sm:text-base">Un visuel d'exception :</h4>
+              <p class="text-stone-600 mt-1 text-sm">
+                Des têtes denses, parfaitement manucurées et riches en trichomes.
+              </p>
+            </div>
+            <div class="p-4 rounded-2xl bg-white/80 border border-pink-100">
+              <h4 class="font-extrabold text-stone-900 text-sm sm:text-base">Un parfum envoûtant :</h4>
+              <p class="text-stone-600 mt-1 text-sm">
+                Des profils aromatiques intenses et authentiques qui éveillent les sens.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Phrase signature -->
+      <div class="mt-10 p-5 sm:p-6 rounded-2xl bg-gradient-to-r from-orange-500 via-pink-600 to-lime-600 text-white text-center shadow-md">
+        <p class="text-base sm:text-lg font-extrabold tracking-tight">
+          Le goût du vrai, l'exigence de la qualité tarnaise.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================
+       CONTACT & PIED DE PAGE
+  =========================================== -->
+  <footer id="contact" class="bg-stone-900 text-stone-300">
+    <div class="ptt-gradient-bar h-1.5 w-full"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid grid-cols-1 md:grid-cols-3 gap-10">
+      <div>
+        <div class="flex items-center gap-3">
+          <img
+            src="Screenshot_20261218_092915_edit_1106116175895548.jpg"
+            alt="Logo Produits Terroir Tarnais"
+            class="h-12 w-auto object-contain bg-white p-1 rounded-xl shadow-sm"
+            onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').style.display='inline-flex';"
+          />
+          <span
+            id="footer-logo-fallback"
+            style="display:none;"
+            class="items-center justify-center px-2.5 py-1 rounded-lg bg-gradient-to-r from-orange-500 via-pink-600 to-lime-600 text-white font-extrabold text-xs"
+          >
+            PTT
+          </span>
+          <span class="text-xl font-extrabold text-white tracking-tight">
+            Produits Terroir <span class="text-orange-400">Tarnais</span>
+          </span>
+        </div>
+        <p class="text-sm text-stone-400 mt-3 leading-relaxed">
+          Boutique directe de produits fermiers et artisanaux du Tarn (PTT). Site rapide, responsive et prêt pour un hébergement gratuit en HTTPS.
+        </p>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-amber-300 uppercase tracking-wider mb-3">Navigation</h4>
+        <ul class="space-y-2 text-sm">
+          <li><a href="#accueil" class="hover:text-orange-400 transition-colors">Accueil</a></li>
+          <li><a href="#boutique" class="hover:text-pink-400 transition-colors">Boutique</a></li>
+          <li><a href="#notre-terroir" class="hover:text-lime-400 transition-colors">Notre Terroir</a></li>
+          <li><a href="#contact" class="hover:text-amber-400 transition-colors">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-amber-300 uppercase tracking-wider mb-3">Contact</h4>
+        <p class="text-sm text-stone-400">E-mail : contact@produits-terroir-tarnais.fr</p>
+        <p class="text-sm text-stone-400 mt-1">Tarn (81), Occitanie, France</p>
+        <p class="text-xs text-stone-500 mt-4">© 2026 Produits Terroir Tarnais — Tous droits réservés.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================
+       TIROIR LATÉRAL (DRAWER) DU PANIER
+  =========================================== -->
+  <div id="cart-backdrop" class="fixed inset-0 z-40 bg-stone-900/50 backdrop-blur-sm hidden fade-transition opacity-0"></div>
+
   <aside
     id="cart-drawer"
-    class="fixed top-0 right-0 h-full w-full max-w-md bg-white z-50 shadow-2xl translate-x-full transition-transform duration-200 flex flex-col"
+    class="fixed top-0 right-0 z-50 h-full w-full max-w-md bg-white shadow-2xl flex flex-col transform translate-x-full drawer-transition"
+    aria-label="Votre panier"
   >
-    <div class="p-4 border-b border-stone-200 flex items-center justify-between">
-      <h3 class="text-lg font-bold">Votre panier</h3>
-      <button id="close-cart-btn" type="button" class="text-stone-500 hover:text-stone-900 px-2 py-1 font-semibold">
-        Fermer
+    <div class="px-6 py-4 border-b border-amber-100 flex items-center justify-between bg-amber-50/50">
+      <div class="flex items-center gap-2">
+        <h2 class="text-lg font-extrabold text-stone-900">Votre panier</h2>
+        <span id="drawer-item-count" class="text-xs font-bold bg-orange-100 text-orange-800 px-2.5 py-0.5 rounded-full">0</span>
+      </div>
+      <button
+        id="close-cart-btn"
+        type="button"
+        class="p-2 rounded-lg text-stone-400 hover:text-stone-900 hover:bg-stone-100 transition-colors"
+        aria-label="Fermer le panier"
+      >
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+        </svg>
       </button>
     </div>
 
-    <div id="cart-items" class="p-4 flex-1 overflow-y-auto space-y-3"></div>
+    <div id="cart-items-container" class="flex-1 overflow-y-auto px-6 py-4 space-y-4">
+      <!-- Injecté dynamiquement -->
+    </div>
 
-    <div class="p-4 border-t border-stone-200 bg-stone-50 space-y-2 text-sm">
-      <div class="flex justify-between">
-        <span class="text-stone-600">Sous-total</span>
-        <span id="cart-subtotal" class="font-semibold">0,00 €</span>
+    <!-- Barre de progression vers la livraison offerte (50 €) -->
+    <div id="free-shipping-banner" class="px-6 py-3 bg-lime-50/70 border-t border-lime-100">
+      <div class="flex items-center justify-between text-xs font-semibold mb-1.5">
+        <span id="free-shipping-text" class="text-stone-700">Plus que 50,00 € pour profiter de la livraison offerte !</span>
+        <span id="free-shipping-percent" class="text-lime-700 font-extrabold">0%</span>
       </div>
-      <div class="flex justify-between">
-        <span class="text-stone-600">Livraison</span>
-        <span id="cart-shipping" class="font-semibold">4,90 €</span>
+      <div class="w-full h-2 bg-stone-200 rounded-full overflow-hidden">
+        <div
+          id="free-shipping-bar"
+          class="h-full bg-gradient-to-r from-orange-500 via-pink-500 to-lime-500 rounded-full transition-all duration-300"
+          style="width: 0%"
+        ></div>
       </div>
-      <p id="free-shipping-hint" class="text-xs text-emerald-800"></p>
-      <div class="flex justify-between text-base font-bold pt-2 border-t border-stone-200">
-        <span>Total</span>
-        <span id="cart-total">0,00 €</span>
+    </div>
+
+    <div class="border-t border-amber-100 bg-amber-50/40 px-6 py-5 space-y-4">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-stone-600">
+          <span>Sous-total</span>
+          <span id="cart-subtotal" class="font-semibold text-stone-900">0,00 €</span>
+        </div>
+        <div class="flex justify-between text-stone-600">
+          <span>Livraison</span>
+          <span id="cart-shipping" class="font-semibold text-lime-700">Offerte</span>
+        </div>
+        <div class="flex justify-between text-base font-extrabold text-stone-900 pt-2 border-t border-amber-200">
+          <span>Total TTC</span>
+          <span id="cart-total">0,00 €</span>
+        </div>
+        <p class="text-[11px] text-stone-500">TVA incluse (mention à adapter selon votre statut fiscal).</p>
       </div>
+
       <button
         id="checkout-btn"
         type="button"
-        class="w-full mt-3 bg-emerald-800 hover:bg-emerald-900 disabled:bg-stone-300 text-white font-semibold py-3 rounded-xl transition"
+        class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-orange-500 to-pink-600 text-white text-sm font-bold hover:from-orange-600 hover:to-pink-700 disabled:from-stone-300 disabled:to-stone-300 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 shadow-md"
+        disabled
       >
-        Valider la commande
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+        </svg>
+        Passer au paiement sécurisé (CB)
       </button>
-      <p id="order-message" class="text-xs text-emerald-800 font-medium pt-1 hidden"></p>
     </div>
   </aside>
 
-  <script>
-    const FREE_SHIPPING_THRESHOLD = 50;
-    const SHIPPING_FEE = 4.9;
+  <!-- ==========================================
+       MODALE DE PAIEMENT SÉCURISÉ (MODE DÉMO)
+  =========================================== -->
+  <div id="checkout-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-stone-900/60 backdrop-blur-sm overflow-y-auto">
+    <div class="bg-white rounded-3xl shadow-2xl border border-amber-100 w-full max-w-lg overflow-hidden my-8">
+      <div class="px-6 py-5 bg-stone-900 text-white flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-extrabold">Finaliser la commande</h3>
+          <p class="text-xs text-lime-400 flex items-center gap-1.5 mt-0.5 font-medium">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+            </svg>
+            Paiement sécurisé SSL / HTTPS — Mode démonstration
+          </p>
+        </div>
+        <button id="close-modal-btn" type="button" class="text-stone-400 hover:text-white p-1.5 rounded-lg hover:bg-stone-800 transition-colors">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
 
-    const PRODUCTS = [
+      <form id="checkout-form" class="p-6 space-y-5">
+        <div class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-xs leading-relaxed">
+          <strong class="font-bold">Mode démonstration :</strong> aucune donnée bancaire n'est collectée. Cette modale est prête à être reliée à <strong>Stripe Checkout</strong> pour accepter de vrais paiements par CB.
+        </div>
+
+        <!-- Récapitulatif rapide de la commande -->
+        <div class="p-3.5 rounded-xl bg-stone-50 border border-stone-200">
+          <p class="text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">Récapitulatif</p>
+          <div id="modal-order-summary" class="space-y-1 text-xs text-stone-600 max-h-28 overflow-y-auto">
+            <!-- Injecté dynamiquement -->
+          </div>
+          <div class="mt-3 pt-2 border-t border-stone-200 space-y-1 text-xs">
+            <div class="flex justify-between text-stone-600">
+              <span>Sous-total</span>
+              <span id="modal-subtotal" class="font-semibold text-stone-900">0,00 €</span>
+            </div>
+            <div class="flex justify-between text-stone-600">
+              <span>Livraison</span>
+              <span id="modal-shipping" class="font-semibold text-lime-700">Offerte</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="sm:col-span-2">
+            <label for="customer-name" class="block text-xs font-bold text-stone-700 mb-1">Nom complet</label>
+            <input
+              id="customer-name"
+              type="text"
+              required
+              placeholder="Camille Laurent"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="customer-email" class="block text-xs font-bold text-stone-700 mb-1">Adresse e-mail</label>
+            <input
+              id="customer-email"
+              type="email"
+              required
+              placeholder="camille@exemple.fr"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500"
+            />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="customer-address" class="block text-xs font-bold text-stone-700 mb-1">Adresse de livraison</label>
+            <input
+              id="customer-address"
+              type="text"
+              required
+              placeholder="15 rue de l'Hôtel de Ville"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500"
+            />
+          </div>
+          <div>
+            <label for="customer-zip" class="block text-xs font-bold text-stone-700 mb-1">Code postal</label>
+            <input
+              id="customer-zip"
+              type="text"
+              required
+              placeholder="81000"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500"
+            />
+          </div>
+          <div>
+            <label for="customer-city" class="block text-xs font-bold text-stone-700 mb-1">Ville</label>
+            <input
+              id="customer-city"
+              type="text"
+              required
+              placeholder="Albi"
+              class="w-full px-3.5 py-2.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:ring-2 focus:ring-orange-400 focus:border-orange-500"
+            />
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between pt-3 border-t border-stone-200">
+          <span class="text-sm font-semibold text-stone-600">Total TTC à régler</span>
+          <span id="modal-total" class="text-xl font-extrabold text-stone-900">0,00 €</span>
+        </div>
+
+        <button
+          type="submit"
+          class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-lime-600 to-green-700 text-white text-sm font-bold hover:from-lime-700 hover:to-green-800 transition-all shadow-md"
+        >
+          Valider la commande (démonstration)
+        </button>
+      </form>
+
+      <!-- Écran de confirmation -->
+      <div id="order-confirmation" class="hidden p-8 text-center space-y-4">
+        <div class="w-14 h-14 rounded-full bg-lime-100 text-lime-700 flex items-center justify-center mx-auto">
+          <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+        </div>
+        <h4 class="text-xl font-extrabold text-stone-900">Merci pour votre commande !</h4>
+        <p class="text-sm text-stone-600 leading-relaxed">
+          Merci <span id="confirm-name" class="font-bold text-stone-900"></span>. Votre commande <strong>Produits Terroir Tarnais</strong> a bien été simulée. Une confirmation serait envoyée à <span id="confirm-email" class="font-bold text-stone-900"></span>.
+        </p>
+        <button
+          id="close-confirmation-btn"
+          type="button"
+          class="mt-4 inline-flex items-center justify-center px-6 py-2.5 rounded-xl bg-stone-900 text-white text-sm font-bold hover:bg-stone-800 transition-colors"
+        >
+          Retourner à la boutique
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 bg-stone-900 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-lg flex items-center gap-2 opacity-0 pointer-events-none transition-all duration-300"
+  >
+    <svg class="w-4 h-4 text-lime-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+      <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toast-message">Article ajouté au panier</span>
+  </div>
+
+  <!-- ==========================================
+       LOGIQUE JAVASCRIPT (GRAMMAGES, PANIER, MODALE)
+  =========================================== -->
+  <script>
+    // Tarifs dégressifs exacts au gramme (identiques pour les 3 variétés)
+    const WEIGHT_OPTIONS = [
+      { label: "5g", grams: 5, pricePerGram: 4.0 },
+      { label: "10g", grams: 10, pricePerGram: 3.0 },
+      { label: "100g", grams: 100, pricePerGram: 1.2 },
+      { label: "500g", grams: 500, pricePerGram: 1.0 },
+      { label: "1kg", grams: 1000, pricePerGram: 0.8 }
+    ];
+
+    // Calcul automatique des prix totaux à partir du prix au gramme
+    const SHARED_PRICES = Object.fromEntries(
+      WEIGHT_OPTIONS.map((opt) => [opt.label, opt.grams * opt.pricePerGram])
+    );
+
+    const SHARED_PRICE_PER_GRAM = Object.fromEntries(
+      WEIGHT_OPTIONS.map((opt) => [opt.label, opt.pricePerGram])
+    );
+
+    // Catalogue de 3 produits uniquement
+    const products = [
       {
-        id: "skunk-premium",
+        id: 1,
         name: "Skunk Premium",
-        category: "Fleurs CBD",
+        category: "Terroir Tarnais",
+        prices: SHARED_PRICES,
+        description: "Variété aromatique cultivée dans le Tarn, aux notes boisées et épicées parfaitement équilibrées.",
         image: "Screenshot_20261218_093047_edit_1106179559178858.jpg",
-        options: [
-          { grams: 5, label: "5 g — 4,0 €/g", price: 20.0 },
-          { grams: 10, label: "10 g — 3,0 €/g", price: 30.0 },
-          { grams: 100, label: "100 g — 1,2 €/g", price: 120.0 },
-          { grams: 500, label: "500 g — 1,0 €/g", price: 500.0 },
-          { grams: 1000, label: "1 kg — 0,8 €/g", price: 800.0 }
-        ]
+        fallback: "https://placehold.co/600x450/fef3c7/92400e?text=Skunk+Premium"
       },
       {
-        id: "strawberry-premium",
+        id: 2,
         name: "Strawberry Premium",
-        category: "Fleurs CBD",
+        category: "Terroir Tarnais",
+        prices: SHARED_PRICES,
+        description: "Fleur fruitée et gourmande aux arômes délicats de fraise mûre, séchée lentement au naturel.",
         image: "Screenshot_20261218_094338_edit_1108169827030911.jpg",
-        options: [
-          { grams: 5, label: "5 g — 4,0 €/g", price: 20.0 },
-          { grams: 10, label: "10 g — 3,0 €/g", price: 30.0 },
-          { grams: 100, label: "100 g — 1,2 €/g", price: 120.0 },
-          { grams: 500, label: "500 g — 1,0 €/g", price: 500.0 },
-          { grams: 1000, label: "1 kg — 0,8 €/g", price: 800.0 }
-        ]
+        fallback: "https://placehold.co/600x450/fce7f3/9d174d?text=Strawberry+Premium"
       },
       {
-        id: "lemon-premium",
+        id: 3,
         name: "Lemon Premium",
-        category: "Fleurs CBD",
+        category: "Terroir Tarnais",
+        prices: SHARED_PRICES,
+        description: "Profil vif et citronné avec une touche d'agrumes frais, issu de notre savoir-faire tarnais.",
         image: "Screenshot_20261218_101347_edit_1108531608745200.jpg",
-        options: [
-          { grams: 5, label: "5 g — 4,0 €/g", price: 20.0 },
-          { grams: 10, label: "10 g — 3,0 €/g", price: 30.0 },
-          { grams: 100, label: "100 g — 1,2 €/g", price: 120.0 },
-          { grams: 500, label: "500 g — 1,0 €/g", price: 500.0 },
-          { grams: 1000, label: "1 kg — 0,8 €/g", price: 800.0 }
-        ]
+        fallback: "https://placehold.co/600x450/ecfccb/3f6212?text=Lemon+Premium"
       }
     ];
 
-    const state = {
-      selectedOptionIndex: Object.fromEntries(PRODUCTS.map((p) => [p.id, 0])),
-      cart: []
+    // Mémorise le grammage sélectionné sur chaque carte produit (par défaut : 5g)
+    const selectedWeights = {
+      1: "5g",
+      2: "5g",
+      3: "5g"
     };
 
-    const formatEUR = (amount) =>
-      new Intl.NumberFormat("fr-FR", { style: "currency", currency: "EUR" }).format(amount);
+    // Chargement du panier depuis localStorage
+    let cart = [];
+    try {
+      const saved = localStorage.getItem('ptt_cart_v2');
+      if (saved) cart = JSON.parse(saved);
+    } catch (e) {
+      cart = [];
+    }
 
-    function renderCatalog() {
-      const container = document.getElementById("catalog");
-      container.innerHTML = PRODUCTS.map((product) => {
-        const selectedIdx = state.selectedOptionIndex[product.id] ?? 0;
-        const selectedOpt = product.options[selectedIdx];
+    const formatPrice = (price) =>
+      price.toLocaleString('fr-FR', { style: 'currency', currency: 'EUR' });
+
+    const saveCart = () => {
+      try {
+        localStorage.setItem('ptt_cart_v2', JSON.stringify(cart));
+      } catch (e) {
+        // Ignorer si indisponible
+      }
+    };
+
+    // Références DOM
+    const productGrid = document.getElementById('product-grid');
+    const cartBadge = document.getElementById('cart-badge');
+    const drawerItemCount = document.getElementById('drawer-item-count');
+    const cartItemsContainer = document.getElementById('cart-items-container');
+    const cartSubtotalEl = document.getElementById('cart-subtotal');
+    const cartShippingEl = document.getElementById('cart-shipping');
+    const cartTotalEl = document.getElementById('cart-total');
+    const freeShippingTextEl = document.getElementById('free-shipping-text');
+    const freeShippingPercentEl = document.getElementById('free-shipping-percent');
+    const freeShippingBarEl = document.getElementById('free-shipping-bar');
+    const checkoutBtn = document.getElementById('checkout-btn');
+
+    const cartDrawer = document.getElementById('cart-drawer');
+    const cartBackdrop = document.getElementById('cart-backdrop');
+    const openCartBtn = document.getElementById('open-cart-btn');
+    const closeCartBtn = document.getElementById('close-cart-btn');
+
+    const checkoutModal = document.getElementById('checkout-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const checkoutForm = document.getElementById('checkout-form');
+    const modalOrderSummary = document.getElementById('modal-order-summary');
+    const modalSubtotalEl = document.getElementById('modal-subtotal');
+    const modalShippingEl = document.getElementById('modal-shipping');
+    const modalTotalEl = document.getElementById('modal-total');
+    const orderConfirmation = document.getElementById('order-confirmation');
+    const closeConfirmationBtn = document.getElementById('close-confirmation-btn');
+    const toast = document.getElementById('toast');
+    const toastMessage = document.getElementById('toast-message');
+    let toastTimeout;
+
+    function showToast(text) {
+      toastMessage.textContent = text;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 2400);
+    }
+
+    // Changer le grammage sélectionné d'un produit et mettre à jour son prix
+    window.selectWeight = function(productId, weightLabel) {
+      selectedWeights[productId] = weightLabel;
+      renderProducts();
+    };
+
+    // Générer la grille de 3 produits avec sélecteur de grammage
+    function renderProducts() {
+      productGrid.innerHTML = products.map((product) => {
+        const activeWeight = selectedWeights[product.id] || "5g";
+        const currentPrice = product.prices[activeWeight];
+        const currentPricePerGram = SHARED_PRICE_PER_GRAM[activeWeight];
+        const formattedPricePerGram = currentPricePerGram.toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+
+        const weightButtonsHtml = WEIGHT_OPTIONS.map((opt) => {
+          const isActive = opt.label === activeWeight;
+          const btnClass = isActive
+            ? "bg-gradient-to-r from-orange-500 to-pink-600 text-white border-transparent shadow-sm"
+            : "bg-amber-50/70 text-stone-700 border-amber-200 hover:border-orange-400 hover:text-orange-700";
+          return `
+            <button
+              type="button"
+              onclick="selectWeight(${product.id}, '${opt.label}')"
+              class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold border transition-all ${btnClass}"
+            >
+              ${opt.label}
+            </button>
+          `;
+        }).join('');
 
         return `
-          <article class="bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-sm flex flex-col">
-            <div class="aspect-[4/3] bg-stone-100 overflow-hidden">
+          <article class="bg-white rounded-3xl border border-amber-100 overflow-hidden flex flex-col hover:shadow-xl hover:border-orange-200 transition-all duration-300">
+            <div class="relative aspect-[4/3] bg-amber-50 overflow-hidden">
               <img
                 src="${product.image}"
                 alt="${product.name}"
-                class="w-full h-full object-cover"
-                onerror="this.replaceWith(Object.assign(document.createElement('div'), { className: 'w-full h-full flex items-center justify-center text-xs text-stone-500 p-4 text-center', textContent: 'Image introuvable : ${product.image}' }));"
+                class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                onerror="this.src='${product.fallback}'"
               />
+              <span class="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur text-xs font-bold text-lime-800 border border-lime-200 shadow-sm">
+                ${product.category}
+              </span>
             </div>
-            <div class="p-4 flex-1 flex flex-col justify-between gap-4">
-              <div>
-                <p class="text-xs uppercase tracking-wide text-emerald-800 font-semibold">${product.category}</p>
-                <h3 class="text-lg font-bold text-stone-900 mt-0.5">${product.name}</h3>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-start justify-between gap-2">
+                <h3 class="text-lg font-extrabold text-stone-900 leading-snug">${product.name}</h3>
+                <div class="text-right">
+                  <span class="block text-lg font-extrabold text-orange-600 whitespace-nowrap">${formatPrice(currentPrice)}</span>
+                  <span class="block text-xs font-bold text-lime-700 whitespace-nowrap">${formattedPricePerGram} €/g</span>
+                </div>
+              </div>
+              <p class="text-sm text-stone-600 mt-2 flex-1 leading-relaxed">
+                ${product.description}
+              </p>
 
-                <div class="mt-3 space-y-1.5" role="radiogroup" aria-label="Grammage ${product.name}">
-                  ${product.options.map((opt, idx) => `
-                    <label class="flex items-center justify-between px-3 py-2 rounded-xl border cursor-pointer text-sm transition ${
-                      idx === selectedIdx
-                        ? "border-emerald-800 bg-emerald-50/70 font-semibold"
-                        : "border-stone-200 hover:border-stone-300"
-                    }">
-                      <span class="flex items-center gap-2">
-                        <input
-                          type="radio"
-                          name="opt-${product.id}"
-                          ${idx === selectedIdx ? "checked" : ""}
-                          onchange="selectOption('${product.id}', ${idx})"
-                          class="accent-emerald-800"
-                        />
-                        <span>${opt.label}</span>
-                      </span>
-                      <span>${formatEUR(opt.price)}</span>
-                    </label>
-                  `).join("")}
+              <!-- Sélecteur de grammage -->
+              <div class="mt-5">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 mb-2">
+                  Quantité : <span class="text-stone-900">${activeWeight}</span>
+                </p>
+                <div class="flex flex-wrap gap-1.5">
+                  ${weightButtonsHtml}
                 </div>
               </div>
 
               <button
                 type="button"
-                onclick="addToCart('${product.id}')"
-                class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-semibold py-2.5 rounded-xl transition"
+                onclick="addToCart(${product.id})"
+                class="mt-5 w-full py-3 px-4 rounded-xl bg-stone-900 text-white text-sm font-bold hover:bg-gradient-to-r hover:from-orange-500 hover:to-pink-600 active:scale-[0.98] transition-all flex items-center justify-center gap-2 shadow-sm"
               >
-                Ajouter — ${formatEUR(selectedOpt.price)}
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4" />
+                </svg>
+                Ajouter au panier (${activeWeight})
               </button>
             </div>
           </article>
         `;
-      }).join("");
+      }).join('');
     }
 
-    function selectOption(productId, idx) {
-      state.selectedOptionIndex[productId] = idx;
-      renderCatalog();
-    }
+    // Actions du panier (chaque couple produit + grammage est une ligne distincte)
+    window.addToCart = function(productId) {
+      const product = products.find((p) => p.id === productId);
+      if (!product) return;
 
-    function addToCart(productId) {
-      const product = PRODUCTS.find((p) => p.id === productId);
-      const opt = product.options[state.selectedOptionIndex[productId] ?? 0];
-      const key = `${product.id}-${opt.grams}`;
-      const existing = state.cart.find((item) => item.key === key);
+      const weight = selectedWeights[productId] || "5g";
+      const unitPrice = product.prices[weight];
+      const cartKey = `${product.id}-${weight}`;
 
+      const existing = cart.find((item) => item.cartKey === cartKey);
       if (existing) {
         existing.qty += 1;
       } else {
-        state.cart.push({
-          key,
+        cart.push({
+          cartKey,
+          id: product.id,
           name: product.name,
-          grams: opt.grams,
-          label: opt.label,
-          unitPrice: opt.price,
+          weight,
+          price: unitPrice,
+          image: product.image,
+          fallback: product.fallback,
           qty: 1
         });
       }
-      document.getElementById("order-message").classList.add("hidden");
-      renderCart();
-      openCart();
-    }
+      saveCart();
+      updateCartUI();
+      showToast(`« ${product.name} - ${weight} » ajouté au panier`);
+    };
 
-    function updateQty(key, delta) {
-      const item = state.cart.find((i) => i.key === key);
+    window.updateQuantity = function(cartKey, delta) {
+      const item = cart.find((i) => i.cartKey === cartKey);
       if (!item) return;
+
       item.qty += delta;
       if (item.qty <= 0) {
-        state.cart = state.cart.filter((i) => i.key !== key);
+        cart = cart.filter((i) => i.cartKey !== cartKey);
       }
-      renderCart();
-    }
+      saveCart();
+      updateCartUI();
+    };
 
-    function renderCart() {
-      const totalQty = state.cart.reduce((sum, i) => sum + i.qty, 0);
-      const subtotal = state.cart.reduce((sum, i) => sum + i.unitPrice * i.qty, 0);
-      const shipping = subtotal === 0 ? 0 : (subtotal >= FREE_SHIPPING_THRESHOLD ? 0 : SHIPPING_FEE);
+    window.removeItem = function(cartKey) {
+      cart = cart.filter((i) => i.cartKey !== cartKey);
+      saveCart();
+      updateCartUI();
+    };
+
+    function updateCartUI() {
+      const FREE_SHIPPING_THRESHOLD = 50;
+      const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+      const subtotal = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+      const isFreeShipping = subtotal >= FREE_SHIPPING_THRESHOLD;
+      const shipping = subtotal === 0 ? 0 : (isFreeShipping ? 0 : 4.90);
       const total = subtotal + shipping;
 
-      document.getElementById("cart-count").textContent = totalQty;
-      document.getElementById("cart-subtotal").textContent = formatEUR(subtotal);
-      document.getElementById("cart-shipping").textContent =
-        subtotal === 0 ? formatEUR(0) : (shipping === 0 ? "Offerte" : formatEUR(shipping));
-      document.getElementById("cart-total").textContent = formatEUR(total);
-
-      const hint = document.getElementById("free-shipping-hint");
-      if (subtotal === 0) {
-        hint.textContent = "Livraison offerte dès 50,00 €.";
-      } else if (subtotal >= FREE_SHIPPING_THRESHOLD) {
-        hint.textContent = "Livraison offerte débloquée.";
+      // Barre de progression vers la livraison offerte (50 €)
+      const progress = Math.min(100, Math.round((subtotal / FREE_SHIPPING_THRESHOLD) * 100));
+      const remaining = Math.max(0, FREE_SHIPPING_THRESHOLD - subtotal);
+      freeShippingBarEl.style.width = `${progress}%`;
+      freeShippingPercentEl.textContent = `${progress}%`;
+      if (isFreeShipping) {
+        freeShippingTextEl.textContent = '🎉 Livraison offerte débloquée !';
+        freeShippingTextEl.className = 'text-lime-800 font-bold';
       } else {
-        hint.textContent = `Plus que ${formatEUR(FREE_SHIPPING_THRESHOLD - subtotal)} pour la livraison offerte.`;
+        freeShippingTextEl.textContent = `Plus que ${formatPrice(remaining)} pour profiter de la livraison offerte !`;
+        freeShippingTextEl.className = 'text-stone-700';
       }
 
-      const checkoutBtn = document.getElementById("checkout-btn");
-      checkoutBtn.disabled = state.cart.length === 0;
+      cartBadge.textContent = totalItems;
+      drawerItemCount.textContent = totalItems;
+      cartSubtotalEl.textContent = formatPrice(subtotal);
+      cartShippingEl.textContent = shipping === 0 ? 'Offerte' : formatPrice(shipping);
+      cartShippingEl.className = shipping === 0 ? 'font-bold text-lime-700' : 'font-semibold text-stone-900';
+      cartTotalEl.textContent = formatPrice(total);
 
-      const list = document.getElementById("cart-items");
-      if (state.cart.length === 0) {
-        list.innerHTML = '<p class="text-sm text-stone-500 text-center py-8">Votre panier est vide.</p>';
+      modalSubtotalEl.textContent = formatPrice(subtotal);
+      modalShippingEl.textContent = shipping === 0 ? 'Offerte' : formatPrice(shipping);
+      modalShippingEl.className = shipping === 0 ? 'font-bold text-lime-700' : 'font-semibold text-stone-900';
+      modalTotalEl.textContent = formatPrice(total);
+      checkoutBtn.disabled = cart.length === 0;
+
+      // Mettre à jour le récapitulatif dans la modale
+      modalOrderSummary.innerHTML = cart.map((item) => `
+        <div class="flex justify-between">
+          <span>${item.qty}× ${item.name} - ${item.weight}</span>
+          <span class="font-semibold text-stone-900">${formatPrice(item.price * item.qty)}</span>
+        </div>
+      `).join('');
+
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-16 text-stone-500">
+            <svg class="w-12 h-12 text-amber-200 mb-3" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+            </svg>
+            <p class="font-bold text-stone-700">Votre panier est vide</p>
+            <p class="text-sm mt-1">Choisissez un grammage pour ajouter un article.</p>
+          </div>
+        `;
         return;
       }
 
-      list.innerHTML = state.cart.map((item) => `
-        <div class="border border-stone-200 rounded-xl p-3 flex items-center justify-between gap-3">
-          <div class="min-w-0">
-            <p class="font-semibold text-sm truncate">${item.name}</p>
-            <p class="text-xs text-stone-500">${item.label} — ${formatEUR(item.unitPrice)}</p>
-          </div>
-          <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="updateQty('${item.key}', -1)" class="w-7 h-7 rounded-lg border border-stone-300 font-bold">-</button>
-            <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
-            <button type="button" onclick="updateQty('${item.key}', 1)" class="w-7 h-7 rounded-lg border border-stone-300 font-bold">+</button>
+      cartItemsContainer.innerHTML = cart.map((item) => `
+        <div class="flex gap-4 p-3 rounded-2xl bg-amber-50/50 border border-amber-100">
+          <img
+            src="${item.image}"
+            alt="${item.name}"
+            class="w-20 h-20 rounded-xl object-cover bg-white border border-amber-100 flex-shrink-0"
+            onerror="this.src='${item.fallback}'"
+          />
+          <div class="flex-1 flex flex-col justify-between min-w-0">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h4 class="text-sm font-bold text-stone-900 truncate">${item.name} - ${item.weight}</h4>
+                <span class="text-xs font-semibold text-stone-500">${formatPrice(item.price)} / unité</span>
+              </div>
+              <button
+                type="button"
+                onclick="removeItem('${item.cartKey}')"
+                class="text-stone-400 hover:text-pink-600 transition-colors p-0.5"
+                aria-label="Supprimer ${item.name} ${item.weight}"
+              >
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                </svg>
+              </button>
+            </div>
+            <div class="flex items-center justify-between mt-2">
+              <div class="inline-flex items-center rounded-lg border border-amber-200 bg-white">
+                <button
+                  type="button"
+                  onclick="updateQuantity('${item.cartKey}', -1)"
+                  class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-orange-600 font-bold"
+                  aria-label="Diminuer la quantité"
+                >−</button>
+                <span class="w-7 text-center text-xs font-extrabold text-stone-900">${item.qty}</span>
+                <button
+                  type="button"
+                  onclick="updateQuantity('${item.cartKey}', 1)"
+                  class="w-7 h-7 flex items-center justify-center text-stone-600 hover:text-orange-600 font-bold"
+                  aria-label="Augmenter la quantité"
+                >+</button>
+              </div>
+              <span class="text-sm font-extrabold text-stone-900">${formatPrice(item.price * item.qty)}</span>
+            </div>
           </div>
         </div>
-      `).join("");
+      `).join('');
     }
 
-    const drawer = document.getElementById("cart-drawer");
-    const backdrop = document.getElementById("cart-backdrop");
-
+    // Ouverture / fermeture tiroir & modale
     function openCart() {
-      backdrop.classList.remove("hidden");
-      drawer.classList.remove("translate-x-full");
+      cartBackdrop.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        cartBackdrop.classList.remove('opacity-0');
+        cartDrawer.classList.remove('translate-x-full');
+      });
     }
 
     function closeCart() {
-      drawer.classList.add("translate-x-full");
-      backdrop.classList.add("hidden");
+      cartDrawer.classList.add('translate-x-full');
+      cartBackdrop.classList.add('opacity-0');
+      setTimeout(() => {
+        cartBackdrop.classList.add('hidden');
+      }, 280);
     }
 
-    document.getElementById("open-cart-btn").addEventListener("click", openCart);
-    document.getElementById("close-cart-btn").addEventListener("click", closeCart);
-    backdrop.addEventListener("click", closeCart);
+    function openCheckoutModal() {
+      closeCart();
+      checkoutForm.classList.remove('hidden');
+      orderConfirmation.classList.add('hidden');
+      checkoutModal.classList.remove('hidden');
+      checkoutModal.classList.add('flex');
+    }
 
-    document.getElementById("checkout-btn").addEventListener("click", () => {
-      const msg = document.getElementById("order-message");
-      msg.textContent = "Récapitulatif prêt. Aucun paiement en ligne n'est encore connecté sur cette page.";
-      msg.classList.remove("hidden");
+    function closeCheckoutModal() {
+      checkoutModal.classList.add('hidden');
+      checkoutModal.classList.remove('flex');
+    }
+
+    openCartBtn.addEventListener('click', openCart);
+    closeCartBtn.addEventListener('click', closeCart);
+    cartBackdrop.addEventListener('click', closeCart);
+    checkoutBtn.addEventListener('click', openCheckoutModal);
+    closeModalBtn.addEventListener('click', closeCheckoutModal);
+    closeConfirmationBtn.addEventListener('click', closeCheckoutModal);
+
+    checkoutForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('customer-name').value.trim();
+      const email = document.getElementById('customer-email').value.trim();
+
+      document.getElementById('confirm-name').textContent = name;
+      document.getElementById('confirm-email').textContent = email;
+
+      checkoutForm.classList.add('hidden');
+      orderConfirmation.classList.remove('hidden');
+
+      cart = [];
+      saveCart();
+      updateCartUI();
+      checkoutForm.reset();
     });
 
-    renderCatalog();
-    renderCart();
+    // Initialisation
+    renderProducts();
+    updateCartUI();
   </script>
 </body>
 </html>
